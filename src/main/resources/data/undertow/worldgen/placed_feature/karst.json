@@ -1,0 +1,7 @@
+{
+  "feature": "undertow:karst",
+  "placement": [
+    { "type": "minecraft:rarity_filter", "chance": 7 },
+    { "type": "minecraft:biome" }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "level=0,waterlogged=false": {
+      "model": "undertow:block/cylinder_0"
+    },
+    "level=0,waterlogged=true": {
+      "model": "undertow:block/cylinder_0"
+    },
+    "level=1,waterlogged=false": {
+      "model": "undertow:block/cylinder_1"
+    },
+    "level=1,waterlogged=true": {
+      "model": "undertow:block/cylinder_1"
+    },
+    "level=2,waterlogged=false": {
+      "model": "undertow:block/cylinder_2"
+    },
+    "level=2,waterlogged=true": {
+      "model": "undertow:block/cylinder_2"
+    },
+    "level=3,waterlogged=false": {
+      "model": "undertow:block/cylinder_3"
+    },
+    "level=3,waterlogged=true": {
+      "model": "undertow:block/cylinder_3"
+    },
+    "level=4,waterlogged=false": {
+      "model": "undertow:block/cylinder_4"
+    },
+    "level=4,waterlogged=true": {
+      "model": "undertow:block/cylinder_4"
+    }
+  }
+}

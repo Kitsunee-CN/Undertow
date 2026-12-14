@@ -1,0 +1,79 @@
+package dev.undertow;
+
+/** Pure 20 Hz rules. All scales are for play, not a decompression model. */
+public final class Dive {
+    public static final float CAPACITY = 224f, BACKUP = 116f, REEL = 164f;
+    public static final int FADE_TICKS=20*20, BLACK_TICKS=2*20, LIMIT=FADE_TICKS+BLACK_TICKS;
+    // The gas depletion tick is instant zero. -1 means the timer is disarmed.
+    int breathless=-1;
+    boolean countDown(boolean submerged,boolean creative) {
+        if(!submerged || creative || gas>0)breathless=-1;
+        else if(breathless<LIMIT)breathless++;
+        return breathless>=LIMIT;
+    }
+    static int secondsLeft(int ticks) {
+        return ticks<0?0:Math.max(0,(LIMIT-ticks+19)/20);
+    }
+    static int darkness(float ticks) {
+        return ticks>=FADE_TICKS?255:(int)(255*Math.max(0,ticks)/FADE_TICKS);
+    }
+    float takeGas(float offered) {
+        if(!Float.isFinite(offered) || offered<=0 || gas>=CAPACITY)return 0;
+        float amount=Math.min(offered,CAPACITY-gas);
+        gas=Math.min(CAPACITY,gas+amount);
+        if(gas>0)breathless=-1;
+        return amount;
+    }
+    public float gas=CAPACITY, reserve=BACKUP, battery=148, stress, silt, depth, roof, flow;
+    public float light=1, visibility=16, distance, lineUsed;
+    public int ticks, surge, nextSurge, lamp=1, warning;
+    public boolean laying=true, retrieving, goal, broken;
+    private final int faultAt;
+    public Dive(int seed) {
+        nextSurge = 360 + Math.floorMod(seed, 200);
+        faultAt = 1190 + Math.floorMod(seed, 450);
+    }
+    private static float sat(float x) { return Math.min(1,Math.max(0,x)); }
+    public void switchLight() {
+        if(lamp==1) lamp=reserve>0 ? 2 : 0;
+        else if(lamp==2) lamp=!broken && battery>0 ? 1 : 0;
+        else lamp=reserve>0 ? 2 : (!broken && battery>0 ? 1 : 0);
+    }
+    public void fault() {
+        if(!broken && warning==0) warning=66;
+    }
+    public void step(float pace, float meters, float cover, float narrow, float cloud, boolean contact, boolean holding) {
+        ticks++;
+        depth=Math.max(0,meters);
+        distance+=Math.min(.6f,Math.max(0,pace));
+        roof+=.065f*(sat(cover)-roof);
+        float effort=sat((pace-.057f)*7.6f);
+        if(ticks>=nextSurge && roof>.55f) {
+            surge=103;
+            nextSurge=ticks+495+(ticks*31)%230;
+        }
+        flow=surge>0 ? (float)Math.sin(Math.PI*surge--/103)*roof : 0;
+        silt+=(cloud>silt?.19f:.053f)*(sat(cloud)-silt);
+        if(lamp==1) battery=Math.max(0,battery-.05f);
+        if(lamp==2) reserve=Math.max(0,reserve-.05f);
+        if((ticks>faultAt && roof>.6f) || battery<3.4f) fault();
+        if(warning>0 && --warning==0) {
+            broken=true;
+            if(lamp==1) lamp=0;
+        }
+        if((lamp==2 && reserve<=0) || (lamp==1 && battery<=0)) lamp=0;
+        float power=lamp==1 ? 1 : lamp==2 ? .59f : 0;
+        if(lamp==1 && warning>0) power*=.18f+.62f*(warning/66f);
+        light+=(power-light)*.16f;
+        float budget=sat(1-gas/(CAPACITY*.34f));
+        float fear=roof*(.10f+.18f*narrow+.16f*flow+.14f*effort+
+                (contact ? 0 : .21f)+.32f*(1-light)) + .51f*silt + .48f*budget;
+        if(holding && contact) fear-=.17f;
+        if(pace<.055f) fear-=.105f;
+        stress+=(sat(fear)-stress)*(fear>stress?.026f:.015f);
+        float drain=(.77f+Math.min(depth,55)*.014f+.54f*effort+.22f*flow)*(1+.59f*stress);
+        gas=Math.max(0,gas-drain/20);
+        float clear=(1-roof)*22+roof*(2.4f+light*12.4f);
+        visibility=1.08f+(clear-1.08f)*(float)Math.pow(1-silt,1.82);
+    }
+}

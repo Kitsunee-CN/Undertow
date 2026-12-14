@@ -1,0 +1,29 @@
+{
+  "parent": "undertow:block/cylinder_0",
+  "overrides": [
+    {
+      "predicate": {
+        "undertow:fill": 0.25
+      },
+      "model": "undertow:block/cylinder_1"
+    },
+    {
+      "predicate": {
+        "undertow:fill": 0.5
+      },
+      "model": "undertow:block/cylinder_2"
+    },
+    {
+      "predicate": {
+        "undertow:fill": 0.75
+      },
+      "model": "undertow:block/cylinder_3"
+    },
+    {
+      "predicate": {
+        "undertow:fill": 1.0
+      },
+      "model": "undertow:block/cylinder_4"
+    }
+  ]
+}

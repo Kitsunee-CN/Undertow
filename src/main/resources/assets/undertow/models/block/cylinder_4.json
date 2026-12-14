@@ -1,0 +1,6 @@
+{
+  "parent": "undertow:block/cylinder",
+  "textures": {
+    "indicator": "undertow:block/cylinder_fill_4"
+  }
+}
