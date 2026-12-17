@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.undertow.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "WaterFog",
+    "TorchLight",
+    "FlashlightHand",
+    "SnagMovement",
+    "Blackout"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

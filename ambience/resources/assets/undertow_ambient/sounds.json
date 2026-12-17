@@ -1,0 +1,29 @@
+{
+  "breath": {
+    "subtitle": "undertow_ambient.subtitle.breath",
+    "sounds": [
+      "undertow_ambient:breath",
+      "undertow_ambient:breath2",
+      "undertow_ambient:breath3",
+      "undertow_ambient:breath4"
+    ]
+  },
+  "pulse": {
+    "subtitle": "undertow_ambient.subtitle.pulse",
+    "sounds": [
+      "undertow_ambient:pulse",
+      "undertow_ambient:pulse2",
+      "undertow_ambient:pulse3"
+    ]
+  },
+  "hold": {
+    "subtitle": "undertow_ambient.subtitle.hold",
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:entity.player.breath",
+        "pitch": 0.83
+      }
+    ]
+  }
+}

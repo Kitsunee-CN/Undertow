@@ -1,0 +1,47 @@
+{
+  "breath": {
+    "subtitle": "undertow.subtitle.breath",
+    "sounds": [
+      "undertow:breath",
+      "undertow:breath2",
+      "undertow:breath3",
+      "undertow:breath4"
+    ]
+  },
+  "pulse": {
+    "subtitle": "undertow.subtitle.pulse",
+    "sounds": [
+      "undertow:pulse",
+      "undertow:pulse2",
+      "undertow:pulse3"
+    ]
+  },
+  "clip": {
+    "subtitle": "undertow.subtitle.clip",
+    "sounds": [
+      "undertow:clip"
+    ]
+  },
+  "crackle": {
+    "subtitle": "undertow.subtitle.crackle",
+    "sounds": [
+      "undertow:crackle"
+    ]
+  },
+  "rumble": {
+    "subtitle": "undertow.subtitle.rumble",
+    "sounds": [
+      "undertow:rumble",
+      "undertow:rumble2"
+    ]
+  },
+  "scrape": {
+    "subtitle": "undertow.subtitle.scrape",
+    "sounds": [
+      {
+        "name": "minecraft:block.grindstone.use",
+        "type": "event"
+      }
+    ]
+  }
+}

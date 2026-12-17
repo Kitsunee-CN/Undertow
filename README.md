@@ -1,63 +1,67 @@
-# 潜渊 · Undertow 1.2.0
+# 潜渊 Undertow 1.4.1 统一工程
 
-面向 Minecraft Java 版 1.20.1 的原创 Fabric 洞潜模组。客户端和服务器均需安装。提供简体中文和英文，建议用第一人称及原版渲染器体验。
+参阅 [玩家指南](玩家指南.md) 了解装备、设置指令与演示方法。
 
-## 直接游玩
+一份源码为三个游戏环境各生成一份完整包和一份纯客户端环境包。完整包包含全部环境效果。每个实例只安装一个匹配的 JAR。完整版联机时两端同步安装，环境版仅装在客户端。
 
-关闭游戏并备份世界，用新版 JAR 替换旧版，保留 Fabric API。可沿用原存档。在岸上手持双瓶背具右键启用，入水开始放线。将背具留在物品栏。背具和备用气瓶均可在工作台合成，有命令权限时可通过 `/undertow kit` 一次领取各一件。多人游戏需两端同步更新，本版潜水数据包通道为 `undertow:dive_v2`。游戏数值仅用于模拟。
+| Minecraft | 运行环境 | 已验证的加载器和依赖 |
+|---|---|---|
+| 1.20.1 | Java 17 | Fabric Loader 0.16.10，Fabric API 0.92.3+1.20.1 |
+| 1.21.1 | Java 21 | Fabric Loader 0.16.10，Fabric API 0.116.6+1.21.1 |
+| 1.21.1 | Java 21 | NeoForge 21.1.219，无需 Fabric API |
 
-## 备用气瓶与缺气
+## 开发入口
 
-- 备用气瓶 `undertow:cylinder` 每格限放 1 瓶。工作台上排居中为铜锭，中排依次为铁锭、玻璃板、铁锭，下排居中为铁锭。新瓶装满，容量 112，为背具的一半。
-- 手持气瓶对方块右键可在地上或水里放置。在生存模式下，徒手或用工具挖回都保留余气。挖掘进度按橡树树叶计算。瓶身四格青色指示余量，空瓶显示红色。
-- 接通背具后，手持气瓶对空右键，或在水下按住潜行键右键。也可直接右键已放置的气瓶。只转移背具缺少的量，物品栏内的备用瓶需要手动使用。头部出水且上方露天时，手持备用瓶潜行右键可免费充满该瓶。
-- 生存和冒险模式在接通背具并没入水中时，背具耗尽立即显示 22 秒生命倒计时。按每秒 20 个游戏刻计算，前 400 刻逐渐变暗，后 40 刻保持全黑并显示倒计时。计时结束前出水或补气可立即解除。创造模式可继续自由潜水，旁观模式结束会话。未接通的玩家沿用原版规则。
-- 倒计时结束由服务端直接以原版溺水来源记录并执行死亡。这项限时判定跳过普通伤害流程，不消耗不死图腾，也不受原版 drowningDamage 开关影响。水下呼吸效果不会延长倒计时。
+在本机工程目录运行 `.\build.cmd --test`，构建并测试两个版本的三个目标。只想重新打包时可以双击 `build.cmd`。输出在 `build/libs`。版本号只改根目录的 `VERSION`，构建时自动写入文件名、清单和两个加载器的模组信息。
 
-## 新增的自然水洞
+| 改动内容 | 维护位置 |
+|---|---|
+| 水洞判定、普通游泳六向扰动及短时扬沙 | ambience/src 下的 CaveWater 和 Sediment |
+| 本地状态、呼吸时钟、环境设置和细沙绘制 | ambience/src 下的 AmbientState、Breathing 和 AmbientOptions |
+| 读取世界、渲染及设置页 | ambience/mc-各版本/src 下的 WaterMap、AmbientClient 和 AmbientScreen |
+| 环境版独立入口和水雾 | ambience/mc-各版本下的 fabric、neoforge 和 lite |
+| 气体、灯具、心理压力、失明和溺水计时 | core 下的 Dive.java |
+| 水下每刻行为、补给、泥沙、流速、操作与状态同步 | DiveSession.java、DiveFrame.java |
+| 卡住概率、碰撞截面、脱困与保护计时 | Snag.java、各版本 Passage.java |
+| 预设与世界配置 | DiveRules.java、各版本 Station.java、RuleCommands.java 和 DiveSettings.java |
+| 手电筒电池与物品数据 | FlashlightPower.java、各版本 Flashlight.java |
+| 引导绳路径和自动回收 | Guideline.java |
+| 备用气瓶容量及指示条 | CylinderGas.java |
+| 水洞生成和演示关布局 | Karst.java、CourseLayout.java |
+| HUD、音效时机、绳段绘制、缺氧渐黑 | DiveHud.java、DiveView.java |
+| 贴图、模型、声音、语言 | resources/assets/undertow |
+| 合成配方和水洞放置参数 | resources/data/undertow |
+| Minecraft 1.20.1 接口与 Fabric 事件 | mc-1.20.1/fabric |
+| Minecraft 1.21.1 共用接口 | mc-1.21.1/common |
+| 1.21.1 加载器注册、事件及网络 | mc-1.21.1/fabric、mc-1.21.1/neoforge |
 
-在主世界新生成的区块内，原版噪声、含水层和洞穴生成之后，使用 Fabric 的生物群系特征扩展水下通道。优先在河床、海底或地下淹水洞室中寻找入口。已完成区块不会补生成。天然水洞无需潜水站。洞壁和软底使用原版方块，卸载模组也会保留已生成的地形。
+环境功能在 `ambience/src/main/java/dev/undertow/ambient`，玩法核心在 `core/src/main/java/dev/undertow`。两者只依赖 Java 17 标准库。构建时各编译一次，三个完整包复用玩法和环境代码，三个环境包仅保留环境代码。环境版与完整版分别有独立客户端入口和水雾注入。打包时检查环境版是否混入玩法类及数据包。两代游戏的物品存储、世界查询、注册事件、渲染接口和战利品表仍各自适配。新增物品、按键或数据包时应检查每个目标的注册入口。若修改网络消息的格式，应同步更新协议版本和客户端、服务端的对应测试。
 
-- `data/undertow/worldgen/placed_feature/karst.json` 中的 `chance` 默认 7，表示每个候选区块以 1/7 概率尝试一次。数值越大，尝试越少。还需满足水深、入口材质和连通条件。
-- KarstFeature 使用区块的随机源，在现有静水下构造坡道、分叉、狭道及可选环路。候选位置限于中心及相邻八个生成中的区块，跳过有结构引用的区块。以双格净空从入口搜索，确认连通再写入。保留矿石，按高度和空间分布少量黏土、安山岩、凝灰岩。
+新增机制可以先改共享逻辑并添加测试，再运行 `.\build.cmd --target core` 快速检查。需要新游戏接口时再改对应的适配代码。发布前运行一次完整测试。
 
-## 导线与可选体验关
+## 构建选项
 
-V 切灯，G 暂停放线或在线尾继续放线，按住 H 摸线辨别来路。从末端贴线折返，线轮会自动逐段回收并归还长度。收到岔口后可按 G 向另一条路放线。回收只在当前潜水会话有效，丢弃背具、切换维度或退出会结束会话。露天出水停留约 5 秒会补给并重置导线。
+默认构建全部六个包。`--edition ambient` 只构建环境版，`--edition full` 只构建完整版，均可与 `--target` 和 `--test` 组合。
 
-在主世界干燥平地执行 `/undertow demo` 可建造或进入 Y=250 的潜水站。靠近橙色记录仪取得数据后只能收线，沿线回到池面即可完成。执行 `/undertow leave` 返回出发点。体验关也遵循 22 秒缺气规则。先收回放置的气瓶，全部玩家离站后可用 `/undertow remove` 拆除未被改动的设施。卸载前请先离站并拆除。
-
-## 开发环境
-
-JDK 17、Gradle 8.7、Fabric Loom 1.6.12。游戏依赖在 build.gradle 中固定为 Minecraft 1.20.1、Yarn 1.20.1+build.10、Fabric Loader 0.16.10、Fabric API 0.92.3+1.20.1。工程不附带 Gradle、Minecraft 或第三方依赖。已安装 Gradle 的环境可在本目录运行以下命令。
-
-```sh
-gradle build
-gradle diveTest
-gradle guidelineTest
-gradle courseTest
-gradle karstTest
-gradle runClient
+```powershell
+.\build.cmd --test
+.\build.cmd --target core
+.\build.cmd --target 1201-fabric --test
+.\build.cmd --target 1211-fabric --test
+.\build.cmd --target 1211-neoforge --test
 ```
 
-首次执行需要联网解析依赖。安装包使用 build/libs 下不带 sources 后缀的 remapJar 产物。发布的成品由 Java 17 编译并用 Tiny Remapper 0.10.3 将 named 转为 intermediary。发布流程单独运行了测试和加载检查，未在本机执行上面的 Gradle 任务。
+完整版沿用 dive_v3 与 controls_v3，扬沙和视距按 1.3.0 的服务端状态计算。接通背具时，环境版的额外颗粒、面镜和水雾会让位给经典效果。环境版没有自定义网络通道。设置页面读写沿用服务端权限校验，改动存档前会比对页面打开时的配置。
 
-## 代码入口
+环境测试覆盖六向扰动、材质、洞穴识别、短时消退、视距、原地换装、音效调度和旧配置读取。`ClassicSiltTest` 对照 1.3.0 检查黏土水道中 480 刻的面镜扬沙时长、峰值附近的颗粒数、遮罩透明度和视距。核心测试覆盖通道宽度、脱困扬沙、灯具、预设、倒计时、应急补气、气量消耗、自动收线、HUD、音效和数据帧。完整测试会对每个目标检查水洞生成、演示关连通和密封。发布时还单独做了加载器无窗口初始化检查，日常构建无需启动游戏。
 
-- Undertow 注册物品、声音、命令、连接事件，以及关卡方块保护。
-- Cylinder、CylinderItem 和 CylinderEntity 负责水下放置、余气存取及转移。挖取使用战利品表复制 Gas，模型用 level 或 undertow:fill 分档显示。
-- Session 每个服务端刻检查位置、软底、能见度、导线接触和交互，向客户端发送附近的线段和仪表状态。
-- Guideline 在服务端记录线段，检测玩家沿线尾连续反向位移和岩壁遮挡。回收时按线段的三维长度归还余线，保持剩余铺设长度与实际折线一致。
-- Dive 包含每秒 20 刻的气量、恐慌、故障和水流模型。调整游戏难度可先看 CAPACITY、BACKUP、REEL、faultAt 和 step。
-- Course 以中心线和岩层生成封闭通道，建造前检查空间，拆除前核对方块。Station 负责保存站点与玩家返程记录。
-- DiveClient 绘制面镜、仪表、三维导线和方向提示，调度原创音效。WaterFog 和 TorchLight 只在客户端水下生效。Blackout 在常规 HUD 之后、菜单之前绘制缺气遮罩。隐藏 HUD 仍会渐黑。注入方法同时列出开发与发布名称。
-- DiveTest 检查计时边界、补气、创造豁免、状态范围、恢复、故障和 24 次路线模拟。CourseTest 在游戏类初始化后检查蓝图的水体封闭性及双格净空路径。GuidelineTest 检查折返、偏移、交叉、障碍、续放及收满。KarstTest 检查确定性、负坐标、受保护边界、矿石、干燥地层、熔岩和入口连通。四项均使用独立 main，纳入 Gradle check。
-- 资源位于 src/main/resources，包含原创像素图、覆盖纹理、11 个合成音效文件、两种语言及合成配方。
+## 换电脑或从源码压缩包恢复
 
-## 设计依据
+本机工作目录已配置好。源码包不包含个人路径、JDK、Minecraft 客户端和第三方依赖。
 
-- [Potts、Buzzacott、Denoble 对美国洞潜死亡案例的回顾，2016](https://pubmed.ncbi.nlm.nih.gov/27723015/)
-- [英国洞穴救援委员会关于泰国睡美人洞的第二份通报，2018 年 7 月 2 日](https://www.caverescue.org.uk/luang-nang-non-cave-rescue-thailand2/)
-- [Peter Buzzacott 在 DAN 介绍的洞潜环境和导线，2012](https://dan.org/alert-diver/article/cavern-and-cave-diving/)
+1. 准备 Python 3.12、JDK 17 和 JDK 21，使用启动器安装并启动过上表的目标环境。完整构建依赖启动器的 libraries 目录，以及 NeoForge 21.1.219 安装时生成的已映射 1.21.1 客户端和映射数据。
+2. 复制 `local.example.json` 为 `local.json`，填入两个 JDK 根目录和游戏库目录。也可以使用 JAVA17_HOME、JAVA21_HOME、MC_LIBRARIES。确保命令行可运行 Python。
+3. 在工程根目录运行 `python build.py --test`。首次构建从 Mojang 和 Fabric 仓库获取缺失的客户端、映射、API 和转换工具并验证摘要。缓存默认放在 .cache，可以在 local.json 添加 cache 指向独立目录。
+4. 本机预设的 .python-path 和 local.json 只在当前电脑使用。若更换 Python 安装位置，更新 .python-path 或移除它并改用系统 Python。更换 JDK 或游戏目录时更新 local.json。
 
-MIT 许可覆盖本项目的原创代码和素材。Minecraft 与 Fabric 的程序、商标及外部资料归各自权利人所有。
+旧发布包和存档保持原样。尚未验证跨版本存档迁移、完整图形客户端通关及真实多人联机。

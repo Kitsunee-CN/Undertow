@@ -1,0 +1,10 @@
+local.json
+.python-path
+.cache/
+build/
+logs/
+__pycache__/
+*.pyc
+*.class
+.idea/
+*.iml

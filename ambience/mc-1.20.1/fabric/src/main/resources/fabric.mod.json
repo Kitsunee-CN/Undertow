@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "undertow_ambient",
+  "version": "@VERSION@",
+  "name": "Undertow · 潜渊环境版",
+  "description": "Local underwater cave ambience. Brief silt bursts, muffled breath and murky water with vanilla oxygen.",
+  "authors": [
+    "Undertow Project"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "icon": "assets/undertow_ambient/icon.png",
+  "entrypoints": {
+    "client": [
+      "dev.undertow.ambient.LiteFabric"
+    ]
+  },
+  "mixins": [
+    "undertow_ambient.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.11",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": ">=0.92.2"
+  },
+  "breaks": {
+    "undertow": "*"
+  }
+}

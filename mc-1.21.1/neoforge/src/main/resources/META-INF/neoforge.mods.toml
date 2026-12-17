@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="undertow"
+version="@VERSION@"
+displayName="Undertow · 潜渊"
+authors="Undertow Project"
+logoFile="assets/undertow/icon.png"
+description="Explore flooded caves, cache portable cylinders and follow your line home before your air runs out."
+
+[[mixins]]
+config="undertow.mixins.json"
+
+[[dependencies.undertow]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.219,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.undertow]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"

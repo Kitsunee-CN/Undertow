@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "undertow",
+  "version": "@VERSION@",
+  "name": "Undertow · 潜渊",
+  "description": "Explore flooded caves, cache portable cylinders and follow your line home before your air runs out.",
+  "authors": [
+    "Undertow Project"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "icon": "assets/undertow/icon.png",
+  "entrypoints": {
+    "main": [
+      "dev.undertow.Undertow"
+    ],
+    "client": [
+      "dev.undertow.DiveClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "undertow.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.11",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": ">=0.92.2"
+  }
+}

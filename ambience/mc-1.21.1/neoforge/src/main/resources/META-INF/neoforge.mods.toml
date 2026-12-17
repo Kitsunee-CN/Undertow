@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="undertow_ambient"
+version="@VERSION@"
+displayName="Undertow · 潜渊环境版"
+authors="Undertow Project"
+logoFile="assets/undertow_ambient/icon.png"
+description="Local underwater cave ambience. Brief silt bursts, muffled breath and murky water with vanilla oxygen."
+
+[[mixins]]
+config="undertow_ambient.mixins.json"
+
+[[dependencies.undertow_ambient]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.219,21.2)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.undertow_ambient]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.undertow_ambient]]
+modId="undertow"
+type="incompatible"
+versionRange="[0,)"
+ordering="NONE"
+side="CLIENT"
